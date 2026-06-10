@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>¿Qué IA uso? — Encuentra la IA más confiable para tu problema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#131127;
+    --bg-2:#1a1838;
+    --surface:#211f44;
+    --surface-2:#2a2752;
+    --border:rgba(255,255,255,.09);
+    --border-strong:rgba(255,255,255,.16);
+    --text:#f4f1ea;
+    --muted:#a39fc4;
+    --muted-2:#7f7ba6;
+    --accent:#f6b53c;
+    --accent-soft:rgba(246,181,60,.14);
+    --teal:#54c7c0;
+    --teal-soft:rgba(84,199,192,.13);
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(1100px 520px at 50% -10%, rgba(246,181,60,.10), transparent 60%),
+      radial-gradient(900px 600px at 85% 0%, rgba(84,199,192,.07), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Inter",system-ui,sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:64px 24px 96px;
+  }
+
+  /* ---------- Header ---------- */
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin:0 0 22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft);
+  }
+
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    font-size:clamp(2.1rem,6vw,3.35rem);
+    line-height:1.04;
+    letter-spacing:-.02em;
+    margin:0 0 18px;
+  }
+  h1 .hl{
+    color:var(--accent);
+    font-style:normal;
+  }
+
+  .lede{
+    font-size:1.08rem;
+    color:var(--muted);
+    max-width:54ch;
+    margin:0 0 36px;
+  }
+
+  /* ---------- Input bar ---------- */
+  .console{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.6);
+  }
+  .field-label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.7rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted-2);
+    display:block;
+    margin:2px 4px 12px;
+  }
+  textarea{
+    width:100%;
+    min-height:96px;
+    resize:vertical;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--text);
+    font-family:"Inter",sans-serif;
+    font-size:1.02rem;
+    line-height:1.55;
+    padding:14px 16px;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  textarea::placeholder{color:var(--muted-2);}
+  textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
+
+  .row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+  .hint{
+    font-size:.85rem;
+    color:var(--muted-2);
+  }
+  .hint kbd{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.74rem;
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    border-radius:6px;
+    padding:2px 6px;
+    color:var(--muted);
+  }
+
+  button.go{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    color:#1c1505;
+    background:var(--accent);
+    border:none;
+    border-radius:11px;
+    padding:13px 26px;
+    cursor:pointer;
+    transition:transform .12s ease, filter .18s ease;
+    white-space:nowrap;
+  }
+  button.go:hover{filter:brightness(1.07);}
+  button.go:active{transform:translateY(1px);}
+  button.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+
+  /* ---------- Example chips ---------- */
+  .examples{
+    margin:26px 0 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    align-items:center;
+  }
+  .examples .tag-label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted-2);
+    margin-right:4px;
+  }
+  .chip{
+    font-size:.86rem;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--border-strong);
+    border-radius:999px;
+    padding:7px 14px;
+    cursor:pointer;
+    transition:all .15s ease;
+    font-family:"Inter",sans-serif;
+  }
+  .chip:hover{
+    color:var(--text);
+    border-color:var(--teal);
+    background:var(--teal-soft);
+  }
+  .chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+
+  /* ---------- Result ---------- */
+  #result{margin-top:34px;}
+
+  .thinking{
+    display:flex;align-items:center;gap:12px;
+    color:var(--muted);
+    font-family:"JetBrains Mono",monospace;
+    font-size:.9rem;
+    letter-spacing:.04em;
+    padding:8px 4px;
+  }
+  .dots{display:inline-flex;gap:5px;}
+  .dots span{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    animation:pulse 1s infinite ease-in-out;
+  }
+  .dots span:nth-child(2){animation-delay:.16s;}
+  .dots span:nth-child(3){animation-delay:.32s;}
+  @keyframes pulse{0%,80%,100%{opacity:.25;transform:scale(.8);}40%{opacity:1;transform:scale(1);}}
+
+  .verdict{
+    background:linear-gradient(180deg, var(--surface) 0%, #1d1b3d 100%);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:var(--radius);
+    padding:30px 30px 26px;
+    animation:rise .4s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  .verdict .kicker{
+    font-size:.92rem;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  .verdict .name{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    font-size:clamp(1.9rem,5vw,2.7rem);
+    line-height:1.05;
+    letter-spacing:-.02em;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .badge{
+    display:inline-block;
+    font-family:"JetBrains Mono",monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--teal);
+    background:var(--teal-soft);
+    border:1px solid rgba(84,199,192,.3);
+    border-radius:999px;
+    padding:5px 12px;
+    margin-bottom:16px;
+  }
+  .verdict .why{
+    color:#e8e4f5;
+    font-size:1.04rem;
+    margin:0 0 22px;
+  }
+  .alts{
+    border-top:1px solid var(--border);
+    padding-top:18px;
+  }
+  .alts .alts-label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted-2);
+    margin:0 0 12px;
+  }
+  .alt{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:8px;
+    font-size:.96rem;
+  }
+  .alt strong{color:var(--text);font-weight:600;}
+  .alt span{color:var(--muted);}
+
+  .disclaimer{
+    font-size:.83rem;
+    color:var(--muted-2);
+    margin:18px 4px 0;
+    line-height:1.5;
+  }
+
+  .notice{
+    color:var(--accent);
+    font-size:.95rem;
+    padding:6px 4px;
+  }
+
+  footer{
+    margin-top:60px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",monospace;
+    font-size:.74rem;
+    letter-spacing:.04em;
+    color:var(--muted-2);
+  }
+
+  @media (max-width:560px){
+    .wrap{padding:44px 18px 70px;}
+    button.go{width:100%;}
+    .row{flex-direction:column-reverse;align-items:stretch;}
+    .hint{text-align:center;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ---------- Contacto ---------- */
+  .contact{
+    margin-top:56px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:30px;
+  }
+  .contact h2{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:1.45rem;
+    letter-spacing:-.01em;
+    margin:0 0 8px;
+  }
+  .contact .sub{
+    color:var(--muted);
+    font-size:.98rem;
+    margin:0 0 20px;
+  }
+  .contact input{
+    width:100%;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--text);
+    font-family:"Inter",sans-serif;
+    font-size:1rem;
+    padding:13px 16px;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .contact input::placeholder{color:var(--muted-2);}
+  .contact input:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
+  .contact .c-row{
+    display:flex;
+    gap:12px;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+  .contact .c-row input{flex:1;min-width:200px;}
+  #contact-msg{
+    margin:16px 2px 0;
+    font-size:.95rem;
+    min-height:1.2em;
+    color:var(--muted-2);
+  }
+  #contact-msg.ok{color:var(--teal);}
+  #contact-msg.err{color:#ff8a8a;}
+  @media (max-width:560px){
+    .contact .c-row button{width:100%;}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">¿Qué IA uso?</p>
+    <h1>Encuentra la IA <span class="hl">más confiable</span> para tu problema</h1>
+    <p class="lede">Hoy existen decenas de herramientas de IA y no todas sirven para lo mismo. Describe lo que necesitas resolver y te digo cuál hace mejor ese trabajo — y cuáles son tus alternativas.</p>
+
+    <section class="console">
+      <label class="field-label" for="problem">Describe tu problema</label>
+      <textarea id="problem" placeholder="Ej: necesito generar imágenes para el logo de mi negocio · depurar un error en mi código Python · resumir un PDF de 80 páginas · buscar información actual con fuentes…"></textarea>
+      <div class="row">
+        <span class="hint">Pulsa <kbd>Enter</kbd> para analizar · <kbd>Shift</kbd>+<kbd>Enter</kbd> para salto de línea</span>
+        <button class="go" id="analyze">Analizar</button>
+      </div>
+    </section>
+
+    <div class="examples">
+      <span class="tag-label">Prueba con</span>
+      <button class="chip">Escribir un ensayo largo</button>
+      <button class="chip">Generar un logo</button>
+      <button class="chip">Resumir un PDF de 100 páginas</button>
+      <button class="chip">Depurar mi código</button>
+      <button class="chip">Buscar información actual con fuentes</button>
+      <button class="chip">Traducir un documento al inglés</button>
+    </div>
+
+    <div id="result" aria-live="polite"></div>
+
+    <section class="contact" id="contacto">
+      <h2>¿Quieres que te contactemos?</h2>
+      <p class="sub">Déjanos tu correo y te escribimos. Nada de spam.</p>
+      <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email" />
+      <div class="c-row">
+        <input type="text" id="cmessage" placeholder="Mensaje (opcional)" />
+        <button class="go" id="send">Enviar</button>
+      </div>
+      <p id="contact-msg" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <span>Guía de decisión de IAs</span>
+      <span>El buscador funciona sin conexión</span>
+    </footer>
+  </main>
+
+<script>
+/* ----------------------------------------------------------------
+   Base de conocimiento: cada categoría tiene palabras clave (sin
+   tildes ni ñ, porque normalizamos la entrada) y una recomendación.
+   El contenido busca ser honesto y equilibrado: cada herramienta
+   aparece donde realmente destaca.
+-----------------------------------------------------------------*/
+const CATEGORIES = [
+  {
+    id:"images",
+    badge:"Generación de imágenes",
+    keywords:["imagen","imagenes","foto","fotos","dibujar","dibujo","ilustracion","ilustraciones","logo","logotipo","diseno","grafico artistico","arte","render","avatar","poster","banner","wallpaper","fondo de pantalla","generar imagen"],
+    name:"Midjourney",
+    why:"Midjourney da los resultados más logrados a nivel artístico y estético. Si lo que buscas es calidad visual, suele ir por delante del resto.",
+    alts:[{n:"DALL·E (dentro de ChatGPT)",d:"la más fácil para empezar y describir con palabras"},{n:"Flux / Stable Diffusion",d:"más control y opción de uso local"}]
+  },
+  {
+    id:"video",
+    badge:"Generación de video",
+    keywords:["video","videos","animacion","pelicula","clip","escena","generar video","cortometraje","edicion de video"],
+    name:"Sora, Veo o Runway",
+    why:"Para crear video con IA las referencias hoy son Sora (OpenAI), Veo (Google) y Runway. Kling también entrega resultados muy realistas.",
+    alts:[{n:"Runway",d:"buenas herramientas de edición además de generar"}]
+  },
+  {
+    id:"music",
+    badge:"Música y audio",
+    keywords:["musica","cancion","canciones","audio","melodia","instrumental","beat","letra de cancion","componer","sonido"],
+    name:"Suno o Udio",
+    why:"Suno y Udio son las más populares para generar canciones completas, con voz e instrumentos, a partir de una simple descripción.",
+    alts:[]
+  },
+  {
+    id:"voice",
+    badge:"Voz y conversación",
+    keywords:["voz","hablar","conversacion","asistente de voz","dictado","llamada","transcribir voz","voz en tiempo real"],
+    name:"ChatGPT o Gemini Live",
+    why:"Para hablar en tiempo real, el modo de voz de ChatGPT y Gemini Live son los más fluidos y naturales.",
+    alts:[]
+  },
+  {
+    id:"translate",
+    badge:"Traducción",
+    keywords:["traducir","traduccion","idioma","idiomas","ingles","frances","aleman","japones","italiano","portugues","traductor","localizar"],
+    name:"DeepL",
+    why:"DeepL está especializada en traducción y suele sonar más natural que las IAs generales, sobre todo en textos formales o técnicos.",
+    alts:[{n:"ChatGPT / Gemini",d:"útiles cuando la traducción necesita contexto o adaptación de tono"}]
+  },
+  {
+    id:"research",
+    badge:"Investigación con fuentes",
+    keywords:["investigar","investigacion","informacion","actualidad","noticias","noticia","fuentes","fuente","reciente","recientes","actual","citas","referencias","paper","papers","estudio","estudios","datos recientes","buscar informacion","informacion actual"],
+    name:"Perplexity",
+    why:"Perplexity está hecha para buscar en la web y responder citando sus fuentes, lo que la hace muy fiable cuando necesitas información actual y verificable.",
+    alts:[{n:"ChatGPT (con búsqueda)",d:"también busca en la web en tiempo real"},{n:"Gemini",d:"integrado con la Búsqueda de Google"}]
+  },
+  {
+    id:"math",
+    badge:"Matemáticas y razonamiento",
+    keywords:["matematicas","matematica","calculo","logica","razonamiento","ecuacion","ecuaciones","fisica","demostracion","algebra","geometria","derivada","integral","problema matematico","razonar"],
+    name:"ChatGPT o Gemini",
+    why:"Para cálculos y problemas que exigen razonar paso a paso, los modelos de razonamiento de ChatGPT (serie o) y Gemini son los más sólidos. Aun así, verifica siempre el resultado final.",
+    alts:[{n:"Claude",d:"razona bien y suele explicar con mucha claridad"}]
+  },
+  {
+    id:"data",
+    badge:"Análisis de datos",
+    keywords:["datos","excel","analisis de datos","estadistica","estadisticas","grafica","graficas","csv","tabla","tablas","hoja de calculo","dataset","visualizar datos","base de datos","metrica","metricas"],
+    name:"ChatGPT o Claude",
+    why:"Las dos pueden cargar tus archivos, escribir el código para analizarlos y generar gráficas. ChatGPT con su Análisis de datos y Claude con su análisis y código son muy fiables aquí.",
+    alts:[{n:"Gemini",d:"bien integrado con Hojas de cálculo de Google"}]
+  },
+  {
+    id:"docs",
+    badge:"Documentos largos y resúmenes",
+    keywords:["documento","documentos","pdf","resumir","resumen","analizar documento","libro","libros","contrato","informe","transcripcion","leer documento","contexto largo","archivo largo","manual","tesis"],
+    name:"Gemini o Claude",
+    why:"Ambas manejan textos muy largos. Gemini tiene una de las ventanas de contexto más grandes (ideal para libros o PDFs enormes) y Claude es muy preciso analizando y resumiendo documentos.",
+    alts:[{n:"ChatGPT",d:"también lee y resume archivos sin problema"}]
+  },
+  {
+    id:"coding",
+    badge:"Programación y depuración",
+    keywords:["codigo","programar","programacion","programa","app","aplicacion","aplicaciones","software","desarrollar","desarrollo","web","pagina web","python","javascript","java","typescript","sql","bug","bugs","depurar","debug","funcion","html","css","react","backend","frontend","script","api","algoritmo","compilar"],
+    name:"Claude",
+    why:"Claude destaca generando y corrigiendo código y siguiendo instrucciones técnicas largas sin perder el hilo. Es de las más usadas hoy para desarrollo de software.",
+    alts:[{n:"GitHub Copilot / Cursor",d:"autocompletado y edición dentro de tu propio editor"},{n:"ChatGPT",d:"sus modelos de razonamiento ayudan con problemas difíciles"}]
+  },
+  {
+    id:"writing",
+    badge:"Escritura y redacción",
+    keywords:["escribir","redactar","redaccion","ensayo","texto","historia","cuento","cuentos","novela","guion","poema","poesia","creativo","contenido","blog","articulo","copy","copywriting","narrativa","correo","email","carta","discurso","post"],
+    name:"Claude o ChatGPT",
+    why:"Ambas producen texto muy natural y bien estructurado. Claude suele destacar en textos largos y matizados; ChatGPT, en versatilidad de tono y formatos.",
+    alts:[{n:"Gemini",d:"buena opción y con plan gratuito generoso"}]
+  },
+  {
+    id:"budget",
+    badge:"Opción gratuita",
+    keywords:["gratis","gratuito","gratuita","sin pagar","economico","economica","barato","barata","free","sin costo","plan gratis"],
+    name:"Gemini",
+    why:"Gemini ofrece uno de los planes gratuitos más generosos. ChatGPT y Claude también tienen versiones gratis, y DeepSeek es una alternativa muy capaz sin costo.",
+    alts:[{n:"ChatGPT / Claude (gratis)",d:"versiones gratuitas suficientes para la mayoría"},{n:"DeepSeek",d:"gratuita y potente"}]
+  }
+];
+
+const DEFAULT_RESULT = {
+  badge:"Uso general",
+  name:"ChatGPT, Claude o Gemini",
+  why:"Para preguntas generales, las tres son muy fiables como asistentes 'todoterreno'. Para darte una recomendación más precisa, cuéntame qué tipo de tarea es: ¿código, imágenes, escritura, investigación, datos, traducción…?",
+  alts:[]
+};
+
+/* Quita tildes y ñ, pasa a minúsculas y deja solo palabras */
+function normalize(str){
+  return str
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function recommend(input){
+  const norm = normalize(input);
+  if(!norm) return null;
+  const tokens = new Set(norm.split(" "));
+  let best = null, bestScore = 0;
+
+  for(const cat of CATEGORIES){
+    let score = 0;
+    for(const kw of cat.keywords){
+      if(kw.includes(" ")){            // frases: señal fuerte
+        if(norm.includes(kw)) score += 2;
+      }else{                           // palabra suelta: coincidencia exacta
+        if(tokens.has(kw)) score += 1;
+      }
+    }
+    if(score > bestScore){ bestScore = score; best = cat; }
+  }
+  return bestScore > 0 ? best : DEFAULT_RESULT;
+}
+
+/* ---------- Renderizado ---------- */
+const resultEl = document.getElementById("result");
+const textarea = document.getElementById("problem");
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function altsHTML(alts){
+  if(!alts || !alts.length) return "";
+  const rows = alts.map(a =>
+    `<div class="alt"><strong>${a.n}</strong>${a.d ? `<span>— ${a.d}</span>` : ""}</div>`
+  ).join("");
+  return `<div class="alts"><p class="alts-label">También considera</p>${rows}</div>`;
+}
+
+function renderVerdict(rec){
+  resultEl.innerHTML = `
+    <div class="verdict">
+      <p class="kicker">Para tu problema, la IA más confiable es:</p>
+      <p class="name">${rec.name}</p>
+      <span class="badge">${rec.badge}</span>
+      <p class="why">${rec.why}</p>
+      ${altsHTML(rec.alts)}
+    </div>
+    <p class="disclaimer">Esta es una guía general orientativa. La IA "más confiable" cambia rápido según las actualizaciones de cada herramienta — úsalo como punto de partida y prueba la que más te encaje.</p>
+  `;
+}
+
+function run(){
+  const value = textarea.value.trim();
+  if(!value){
+    resultEl.innerHTML = `<p class="notice">Escribe primero tu problema en el recuadro de arriba.</p>`;
+    textarea.focus();
+    return;
+  }
+  const rec = recommend(value);
+
+  if(prefersReduced){
+    renderVerdict(rec);
+    return;
+  }
+
+  // Breve estado de "análisis" para dar sensación de respuesta meditada
+  resultEl.innerHTML = `
+    <div class="thinking">
+      <span class="dots"><span></span><span></span><span></span></span>
+      Analizando tu problema…
+    </div>`;
+  setTimeout(() => renderVerdict(rec), 480);
+}
+
+/* ---------- Eventos ---------- */
+document.getElementById("analyze").addEventListener("click", run);
+
+textarea.addEventListener("keydown", (e) => {
+  if(e.key === "Enter" && !e.shiftKey){
+    e.preventDefault();
+    run();
+  }
+});
+
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    textarea.value = chip.textContent;
+    run();
+  });
+});
+
+/* ----------------------------------------------------------------
+   FORMULARIO DE CONTACTO (Formspree)
+   1) Crea un formulario gratis en https://formspree.io
+   2) Copia tu endpoint y reemplaza la línea de abajo
+      (debe quedar como  https://formspree.io/f/xxxxxxxx )
+   Mientras no lo reemplaces, el formulario mostrará un aviso
+   amable en vez de romperse.
+-----------------------------------------------------------------*/
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/TU_ID_DE_FORMSPREE";
+
+const emailEl = document.getElementById("email");
+const cmsgEl = document.getElementById("cmessage");
+const sendBtn = document.getElementById("send");
+const contactMsg = document.getElementById("contact-msg");
+
+function showContact(text, type){
+  contactMsg.textContent = text;
+  contactMsg.className = type || "";
+}
+
+async function sendContact(){
+  const email = emailEl.value.trim();
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showContact("Escribe un correo válido (ej: nombre@correo.com).", "err");
+    emailEl.focus();
+    return;
+  }
+
+  sendBtn.disabled = true;
+  const original = sendBtn.textContent;
+  sendBtn.textContent = "Enviando…";
+  showContact("", "");
+
+  try{
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",      // pedimos JSON, no una página HTML
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        mensaje: cmsgEl.value.trim()
+      })
+    });
+
+    // Comprobamos el estado ANTES de leer nada: así nunca intentamos
+    // interpretar una página de error (HTML) como si fuera JSON.
+    if(res.ok){
+      showContact("¡Gracias! Recibimos tu correo y te contactaremos pronto.", "ok");
+      emailEl.value = "";
+      cmsgEl.value = "";
+    }else{
+      showContact("No se pudo enviar ahora mismo. Revisa tu conexión e inténtalo de nuevo.", "err");
+    }
+  }catch(err){
+    showContact("No se pudo enviar ahora mismo. Revisa tu conexión e inténtalo de nuevo.", "err");
+  }finally{
+    sendBtn.disabled = false;
+    sendBtn.textContent = original;
+  }
+}
+
+sendBtn.addEventListener("click", sendContact);
+emailEl.addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); sendContact(); }});
+cmsgEl.addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); sendContact(); }});
+</script>
+</body>
+</html>
